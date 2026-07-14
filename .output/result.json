@@ -1,0 +1,8 @@
+{
+  "verdict": "SUBMITTED",
+  "files": [
+    "health.js",
+    "health.test.js"
+  ],
+  "notes": "Módulo ESM usado porque o package.json mais próximo (raiz do projeto) tem \"type\": \"module\"; confirmado a correr `node --test`, que falhou com CommonJS e passou com ESM. Testes com node:test/node:assert nativos (sem dependências, porque não existe package.json no workspace)."
+}
