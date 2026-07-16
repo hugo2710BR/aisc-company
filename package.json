@@ -1,0 +1,12 @@
+{
+  "name": "aisc-f1-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.1.4"
+  }
+}

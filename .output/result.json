@@ -1,8 +1,10 @@
 {
   "verdict": "SUBMITTED",
   "files": [
-    "health.js",
-    "health.test.js"
+    "server.js",
+    "server.test.js",
+    "package.json",
+    "package-lock.json"
   ],
-  "notes": "Módulo ESM usado porque o package.json mais próximo (raiz do projeto) tem \"type\": \"module\"; confirmado a correr `node --test`, que falhou com CommonJS e passou com ESM. Testes com node:test/node:assert nativos (sem dependências, porque não existe package.json no workspace)."
+  "notes": "Não existia package.json no workspace nem 'express' instalado em lado nenhum do projeto (o package.json da raiz do monorepo só tem deps do Temporal). Criado package.json local no workspace com 'express' (runtime) e 'supertest' (dev, só para testes) e corrido `npm install` (registo npm acessível). server.js usa ESM, exporta 'app' e 'PORT' ('PORT = process.env.PORT || 3000') e só chama app.listen quando corrido diretamente ('node server.js'), para os testes poderem importar 'app' sem abrir socket. Âmbito estrito à tarefa: apenas servidor Express + middleware express.json() para interpretar JSON no corpo dos pedidos — sem rotas de negócio nem estruturas em memória, que não foram pedidas aqui. `node --test` passa (4/4, incluindo os testes pré-existentes de health.js)."
 }
