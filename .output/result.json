@@ -1,8 +1,11 @@
 {
   "verdict": "SUBMITTED",
   "files": [
-    "health.js",
-    "health.test.js"
+    "server.js",
+    "server.test.js",
+    "package.json",
+    "package-lock.json",
+    ".gitignore"
   ],
-  "notes": "Módulo ESM usado porque o package.json mais próximo (raiz do projeto) tem \"type\": \"module\"; confirmado a correr `node --test`, que falhou com CommonJS e passou com ESM. Testes com node:test/node:assert nativos (sem dependências, porque não existe package.json no workspace)."
+  "notes": "Não existia package.json no workspace nem express instalado em lado nenhum do projeto (o package.json da raiz do repo só tem deps do Temporal). Criado package.json local no workspace com 'express' e 'supertest' (dev, para testes) e corrido `npm install` (registo npm acessível). server.js usa ESM (herdado do 'type: module' da raiz), expõe 'app' e o array em memória 'tarefas' (vazio, campos id/descricao/concluida conforme pedido — sem rotas CRUD, que não foram pedidas), e só chama app.listen(3000) quando corrido diretamente (`node server.js`), para os testes poderem importar 'app' sem abrir socket. Adicionado .gitignore para node_modules/ não ser commitado pelo Effects Broker. `node --test server.test.js` passa (2/2)."
 }
