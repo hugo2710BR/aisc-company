@@ -1,8 +1,8 @@
 {
   "verdict": "SUBMITTED",
   "files": [
-    "health.js",
-    "health.test.js"
+    "tasks.js",
+    "tasks.test.js"
   ],
-  "notes": "Módulo ESM usado porque o package.json mais próximo (raiz do projeto) tem \"type\": \"module\"; confirmado a correr `node --test`, que falhou com CommonJS e passou com ESM. Testes com node:test/node:assert nativos (sem dependências, porque não existe package.json no workspace)."
+  "notes": "Nao existe nenhum servidor HTTP/router no workspace (so o modulo puro health.js do commit anterior), pelo que segui o mesmo padrao ja estabelecido: uma funcao pura exportada (createTask) que representa a logica do endpoint POST /tasks, devolvendo { status, body } em vez de fazer wiring real a um framework HTTP inexistente. Campos em ingles (title, completed, id, error) para consistencia com a chave 'status' usada em health.js. Id gerado com crypto.randomUUID (nativo, sem novas dependencias — nao existe package.json no workspace). Validacao: title tem de ser string nao vazia (apos trim); qualquer outro caso (em falta, tipo invalido, so espacos) devolve 400 com mensagem explicativa. O armazenamento e um array em memoria interno ao modulo. Corridos com `node --test`: 7/7 testes passam (1 de health.js + 6 novos)."
 }
