@@ -1,8 +1,8 @@
 {
   "verdict": "SUBMITTED",
   "files": [
-    "health.js",
-    "health.test.js"
+    "taskStore.js",
+    "taskStore.test.js"
   ],
-  "notes": "Módulo ESM usado porque o package.json mais próximo (raiz do projeto) tem \"type\": \"module\"; confirmado a correr `node --test`, que falhou com CommonJS e passou com ESM. Testes com node:test/node:assert nativos (sem dependências, porque não existe package.json no workspace)."
+  "notes": "Módulo ESM (consistente com health.js) que expõe `tasks` (array em memória, vazio no arranque) e `generateId()` (contador incremental fechado em closure, começa em 1). A tarefa pedia apenas armazenamento (array) + gerador de IDs, por isso não foram adicionadas funções de CRUD (addTask/removeTask/etc.) por não terem sido pedidas — ficam fora do âmbito desta tarefa. Testes com node:test/node:assert nativos, sem dependências."
 }
