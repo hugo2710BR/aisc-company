@@ -1,8 +1,8 @@
 {
   "verdict": "SUBMITTED",
   "files": [
-    "health.js",
-    "health.test.js"
+    "tasks.js",
+    "tasks.test.js"
   ],
-  "notes": "Módulo ESM usado porque o package.json mais próximo (raiz do projeto) tem \"type\": \"module\"; confirmado a correr `node --test`, que falhou com CommonJS e passou com ESM. Testes com node:test/node:assert nativos (sem dependências, porque não existe package.json no workspace)."
+  "notes": "Módulo ESM (tasks.js) exporta um array `tasks` em memória e uma função `generateId()` que devolve um contador incremental (inicia em 1) mantido em variável de módulo. Testes com node:test/node:assert, sem dependências, seguindo o padrão de health.js/health.test.js já existente no workspace."
 }
